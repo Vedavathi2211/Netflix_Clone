@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StreamFlix</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="../src/css/netflix.css">
+
+</head>
+
+<body class="bg-black text-white transition-all duration-300">
+
+    <!-- Sidebar -->
+
+    <div id="sidebar"
+         class="fixed left-0 top-0 h-full w-64 bg-gray-900 p-5 hidden md:block">
+
+        <h1 class="text-3xl text-red-600 font-bold mb-10">
+            StreamFlix
+        </h1>
+
+        <ul class="space-y-5 text-lg">
+
+            <li id="homeBtn"
+                class="hover:text-red-500 cursor-pointer">
+                Home
+            </li>
+
+            <li id="trendingBtn"
+                class="hover:text-red-500 cursor-pointer">
+                Trending
+            </li>
+
+            <li id="watchlistBtn"
+                class="hover:text-red-500 cursor-pointer">
+                Watchlist
+            </li>
+
+            <li id="recentBtn"
+                class="hover:text-red-500 cursor-pointer">
+                Recently Watched
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="md:ml-64">
+
+        <!-- Navbar -->
+
+        <nav class="bg-gray-900 p-5 flex flex-wrap gap-4 justify-between items-center sticky top-0 z-50">
+
+            <div class="flex items-center gap-4">
+
+                <button id="menuBtn"
+                        class="md:hidden bg-red-600 px-3 py-2 rounded">
+                    ☰
+                </button>
+
+                <h1 class="text-2xl font-bold text-red-600">
+                    StreamFlix
+                </h1>
+
+            </div>
+
+            <!-- Search -->
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search Movies..."
+                   class="p-2 rounded text-black w-60">
+
+            <!-- Categories -->
+
+            <div class="flex gap-3 flex-wrap">
+
+                <button class="category-btn bg-red-600 px-4 py-2 rounded">
+                    All
+                </button>
+
+                <button class="category-btn bg-gray-700 px-4 py-2 rounded">
+                    Action
+                </button>
+
+                <button class="category-btn bg-gray-700 px-4 py-2 rounded">
+                    Comedy
+                </button>
+
+                <button class="category-btn bg-gray-700 px-4 py-2 rounded">
+                    Thriller
+                </button>
+
+                <button class="category-btn bg-gray-700 px-4 py-2 rounded">
+                    Sci-Fi
+                </button>
+
+            </div>
+
+            <!-- Rating Filter -->
+
+            <select id="ratingFilter"
+                    class="text-black p-2 rounded">
+
+                <option value="all">All Ratings</option>
+                <option value="8">8+ Rating</option>
+                <option value="9">9+ Rating</option>
+
+            </select>
+
+            <!-- Dark Mode -->
+
+            <button id="darkModeBtn"
+                    class="bg-blue-600 px-4 py-2 rounded">
+
+                Dark Mode
+
+            </button>
+
+        </nav>
+
+        <!-- Hero Section -->
+
+        <section class="hero h-[500px] flex items-center p-10">
+
+            <div>
+
+                <h1 class="text-5xl font-bold mb-5">
+                    Avengers Endgame
+                </h1>
+
+                <p class="max-w-xl mb-5 text-lg">
+                    The ultimate superhero battle begins.
+                </p>
+
+                <button class="bg-red-600 px-6 py-3 rounded mr-3">
+                    Watch Now
+                </button>
+
+                <button class="bg-gray-700 px-6 py-3 rounded">
+                    More Info
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Trending Section -->
+
+        <section id="trendingSection" class="p-5">
+
+            <h2 class="text-3xl font-bold mb-5">
+                Trending Now
+            </h2>
+
+            <div id="movieContainer"
+                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            </div>
+
+        </section>
+
+        <!-- Watchlist Section -->
+
+        <section id="watchlistSection" class="p-5">
+
+            <h2 class="text-3xl font-bold mb-5">
+                My Watchlist
+            </h2>
+
+            <div id="watchlistContainer"
+                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            </div>
+
+        </section>
+
+        <!-- Recently Watched -->
+
+        <section id="recentSection" class="p-5">
+
+            <h2 class="text-3xl font-bold mb-5">
+                Recently Watched
+            </h2>
+
+            <div id="recentContainer"
+                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            </div>
+
+        </section>
+
+        <!-- Empty Message -->
+
+        <div id="emptyMessage"
+             class="hidden text-center text-3xl mt-10">
+
+            No Movies Found
+
+        </div>
+
+    </div>
+
+    <script src="../src/netflix.js"></script>
+
+</body>
+
+</html>
